@@ -13,7 +13,7 @@
 ## 这一版的特别设计
 
 - **猫耳少女蛋糕顶饰**：第一张蓝白猫耳少女插画嵌入手绘金色猫耳相框，立在蛋糕最上层，并配淡蓝色光晕
-- **点亮蜡烛的跳跳猫**：三只透明背景的动画小猫会围着蛋糕蹦跳；吹灭蜡烛后小猫退场，重新点亮它们会再次出现
+- **点亮蜡烛的跳跳猫**：取自用户图二表情包的「快快乐」「撒娇」「想吃蛋糕」三只小黄帽猫，已逐只抠图并制作成透明背景跳跃动图；吹灭蜡烛后小猫退场，重新点亮它们会再次出现
 - **漫画元素**：漫画网点、对话框中英文气泡、爱心星星与「CUTE!」贴纸点缀在蛋糕周围
 - **吹蜡烛暗场特效**：按下「许个愿 · 吹蜡烛」后，一阵暖光扫过蛋糕，烛火熄灭、轻烟升起，整页环境光渐暗
 - **3D 翻转效果**：右下角「翻转」按钮让整个蛋糕连同相框完成一次 360° 翻转，翻到侧面时会扫过一层金色光晕
@@ -45,9 +45,9 @@ yuanchenxi19birthday/
 │  └─ main.js              星光、烟花、吹蜡烛、翻转、音乐与视差
 ├─ assets/
 │  ├─ anime.jpg            蛋糕顶部的猫耳少女插画
-│  ├─ cat-jump.gif         跳跳猫动画 1
-│  ├─ cat-dance.gif        跳跳猫动画 2
-│  ├─ cat-yay.gif          跳跳猫动画 3
+│  ├─ sticker-happy.gif    「快快乐」小黄帽猫动画
+│  ├─ sticker-cute.gif     「撒娇」小黄帽猫动画
+│  ├─ sticker-cake.gif     「想吃蛋糕」小黄帽猫动画
 │  ├─ favicon.svg
 │  └─ grain.svg
 ├─ og-image.png            1200 × 630 社交分享图
@@ -69,14 +69,10 @@ yuanchenxi19birthday/
 
 1. 顶饰图片在 `assets/anime.jpg`，竖向肖像比例显示效果最好；在 `index.html` 中搜索 `anime.jpg` 即可找到引用位置。
 2. 相框使用圆角矩形与猫耳装饰；如需调整，修改 `portraitClip` 和相框的 `rect`/猫耳 `path` 坐标。
-3. 三只动画猫分别引用 `assets/cat-jump.gif`、`assets/cat-dance.gif`、`assets/cat-yay.gif`；替换同名 GIF 即可换成其他动画。
+3. 三只动画猫分别引用 `assets/sticker-happy.gif`、`assets/sticker-cute.gif`、`assets/sticker-cake.gif`；替换同名 GIF 即可换成其他动画。
 4. 小猫和漫画元素由 `body.is-dimmed` 控制显隐：吹灭蜡烛时渐隐，重新点亮时出现。
 
-动画猫 GIF 素材来自 GIPHY Stickers（已下载到本地，不需要运行时联网）：
-
-- <https://giphy.com/stickers/happy-cat-jump-l4lVr0yQ4UoacJbUGF>
-- <https://giphy.com/stickers/happy-jump-enjoy-MrkfaR6NeFfH8I4x77>
-- <https://giphy.com/stickers/cat-kitten-yippee-eAot8Ldr85y3peseC3>
+三只猫的原始形象来自用户提供的第二张表情包图，已裁切、去除深色背景并合成为本地 GIF 动画，不需要运行时联网。
 
 ## 调整翻转动画
 
