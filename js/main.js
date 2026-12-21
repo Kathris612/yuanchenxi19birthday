@@ -1,6 +1,6 @@
 /* =========================================================
-   袁晨曦 · Nineteen
-   Ambient light, candle wish, fireworks and a tiny music box
+   袁晨曦 · Twenty
+   Ambient light, candle wish, fireworks and 直球 (Melt) 心动版
    ========================================================= */
 
 (() => {
@@ -609,6 +609,57 @@
   })();
 
   /* -------------------------------------------------------
+     Background song · 《直球 (Melt) 心动版》— yihuik苡慧
+     ------------------------------------------------------- */
+
+  const SongPlayer = (() => {
+    const audio = $("#bg-music");
+    const TARGET_VOLUME = 0.62;
+    let fadeTimer = null;
+
+    function fadeTo(target, onDone) {
+      if (!audio) {
+        if (onDone) onDone();
+        return;
+      }
+
+      window.clearInterval(fadeTimer);
+      const startVolume = audio.volume;
+      const startedAt = performance.now();
+      const duration = 650;
+
+      fadeTimer = window.setInterval(() => {
+        const progress = Math.min(1, (performance.now() - startedAt) / duration);
+        audio.volume = Math.min(1, Math.max(0, startVolume + (target - startVolume) * progress));
+
+        if (progress >= 1) {
+          window.clearInterval(fadeTimer);
+          fadeTimer = null;
+          if (onDone) onDone();
+        }
+      }, 30);
+    }
+
+    async function toggle() {
+      if (!audio) throw new Error("Background music is unavailable.");
+
+      if (!audio.paused) {
+        fadeTo(0, () => audio.pause());
+        return false;
+      }
+
+      window.clearInterval(fadeTimer);
+      fadeTimer = null;
+      audio.volume = 0;
+      await audio.play();
+      fadeTo(TARGET_VOLUME);
+      return true;
+    }
+
+    return { toggle };
+  })();
+
+  /* -------------------------------------------------------
      Interface
      ------------------------------------------------------- */
 
@@ -640,7 +691,10 @@
     if (!soundToggle) return;
     soundToggle.classList.toggle("is-playing", isPlaying);
     soundToggle.setAttribute("aria-pressed", String(isPlaying));
-    soundToggle.setAttribute("aria-label", isPlaying ? "关闭背景音乐" : "开启背景音乐");
+    soundToggle.setAttribute(
+      "aria-label",
+      isPlaying ? "暂停《直球 (Melt) 心动版》— yihuik苡慧" : "播放《直球 (Melt) 心动版》— yihuik苡慧"
+    );
 
     if (soundLabel) {
       soundLabel.textContent = isPlaying ? "静音" : "音乐";
@@ -652,7 +706,7 @@
       soundToggle.setAttribute("aria-busy", "true");
 
       try {
-        const isPlaying = await AudioEngine.toggle();
+        const isPlaying = await SongPlayer.toggle();
         setSoundUI(isPlaying);
       } catch (error) {
         soundToggle.setAttribute("aria-label", "背景音乐暂时不可用");
